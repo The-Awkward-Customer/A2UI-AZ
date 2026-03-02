@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal - A2UI Components</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html">Text</a>
+    <a href="/docs/image.html">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html">Row</a>
+    <a href="/docs/column.html">Column</a>
+    <a href="/docs/list.html">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html" class="active">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>Modal</h1>
+    <span class="badge badge-interactive">Interactive</span>
+    <p class="description">A modal dialog overlay. Uses two child references: one for the trigger element (entry point) and one for the content displayed inside the dialog.</p>
+
+    <h2>Properties</h2>
+    <table class="props-table">
+      <thead>
+        <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>entryPointChild</code></td>
+          <td>string (component ID) <span class="required">required</span></td>
+          <td>The ID of the component that triggers the modal (e.g., a Button).</td>
+        </tr>
+        <tr>
+          <td><code>contentChild</code></td>
+          <td>string (component ID) <span class="required">required</span></td>
+          <td>The ID of the component displayed inside the modal dialog.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Example</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "confirm-modal",
+        "type": "Modal",
+        "properties": {
+          "entryPointChild": "open-modal-btn",
+          "contentChild": "modal-body"
+        }
+      },
+      {
+        "id": "open-modal-btn",
+        "type": "Button",
+        "properties": {
+          "child": "open-modal-label",
+          "action": { "name": "openConfirm" },
+          "primary": true
+        }
+      },
+      {
+        "id": "open-modal-label",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Delete Account" }
+        }
+      },
+      {
+        "id": "modal-body",
+        "type": "Column",
+        "properties": {
+          "children": {
+            "explicitList": ["modal-warning", "confirm-btn"]
+          },
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "modal-warning",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Are you sure? This action cannot be undone." },
+          "usageHint": "body"
+        }
+      },
+      {
+        "id": "confirm-btn",
+        "type": "Button",
+        "properties": {
+          "child": "confirm-btn-label",
+          "action": { "name": "confirmDelete" },
+          "primary": true
+        }
+      },
+      {
+        "id": "confirm-btn-label",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Yes, Delete" }
+        }
+      }
+    ]
+  }
+}</code></pre>
+  </main>
+</div>
+</body>
+</html>

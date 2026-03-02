@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Column - A2UI Components</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html">Text</a>
+    <a href="/docs/image.html">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html">Row</a>
+    <a href="/docs/column.html" class="active">Column</a>
+    <a href="/docs/list.html">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>Column</h1>
+    <span class="badge badge-layout">Layout</span>
+    <p class="description">Arranges children vertically (top-to-bottom). Uses a <code>ComponentArrayReference</code> for children. Distribution controls vertical spacing; alignment controls horizontal alignment of children within the column.</p>
+
+    <h2>Properties</h2>
+    <table class="props-table">
+      <thead>
+        <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>children</code></td>
+          <td>ComponentArrayReference <span class="required">required</span></td>
+          <td>The child components to arrange. Can be an <code>explicitList</code> of IDs or a <code>template</code> repeater.</td>
+        </tr>
+        <tr>
+          <td><code>distribution</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Controls vertical spacing of children.
+            <div class="enum-list">
+              <code>start</code><code>center</code><code>end</code><code>spaceAround</code><code>spaceBetween</code><code>spaceEvenly</code>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><code>alignment</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Controls horizontal alignment of children within the column.
+            <div class="enum-list">
+              <code>start</code><code>center</code><code>end</code><code>stretch</code>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Example</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "form-column",
+        "type": "Column",
+        "properties": {
+          "children": {
+            "explicitList": ["form-title", "name-field", "submit-btn"]
+          },
+          "distribution": "start",
+          "alignment": "stretch"
+        }
+      },
+      {
+        "id": "form-title",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Sign Up" },
+          "usageHint": "h2"
+        }
+      },
+      {
+        "id": "name-field",
+        "type": "TextField",
+        "properties": {
+          "label": { "literalString": "Full Name" },
+          "textFieldType": "shortText"
+        }
+      },
+      {
+        "id": "submit-btn",
+        "type": "Button",
+        "properties": {
+          "child": "submit-label",
+          "action": { "name": "submit" },
+          "primary": true
+        }
+      },
+      {
+        "id": "submit-label",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Submit" }
+        }
+      }
+    ]
+  }
+}</code></pre>
+  </main>
+</div>
+</body>
+</html>

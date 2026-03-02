@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List - A2UI Components</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html">Text</a>
+    <a href="/docs/image.html">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html">Row</a>
+    <a href="/docs/column.html">Column</a>
+    <a href="/docs/list.html" class="active">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>List</h1>
+    <span class="badge badge-layout">Layout</span>
+    <p class="description">Renders a list of children in a vertical or horizontal direction with optional alignment control.</p>
+
+    <h2>Properties</h2>
+    <table class="props-table">
+      <thead>
+        <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>children</code></td>
+          <td>ComponentArrayReference <span class="required">required</span></td>
+          <td>The child components. Can be an <code>explicitList</code> of IDs or a <code>template</code> repeater.</td>
+        </tr>
+        <tr>
+          <td><code>direction</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            The direction the list flows.
+            <div class="enum-list">
+              <code>vertical</code><code>horizontal</code>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><code>alignment</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Cross-axis alignment of children.
+            <div class="enum-list">
+              <code>start</code><code>center</code><code>end</code><code>stretch</code>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Example</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "todo-list",
+        "type": "List",
+        "properties": {
+          "children": {
+            "explicitList": ["item-1", "item-2", "item-3"]
+          },
+          "direction": "vertical",
+          "alignment": "stretch"
+        }
+      },
+      {
+        "id": "item-1",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Buy groceries" }
+        }
+      },
+      {
+        "id": "item-2",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Walk the dog" }
+        }
+      },
+      {
+        "id": "item-3",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Read a book" }
+        }
+      }
+    ]
+  }
+}</code></pre>
+  </main>
+</div>
+</body>
+</html>

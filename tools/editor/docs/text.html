@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text - A2UI Components</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html" class="active">Text</a>
+    <a href="/docs/image.html">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html">Row</a>
+    <a href="/docs/column.html">Column</a>
+    <a href="/docs/list.html">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>Text</h1>
+    <span class="badge badge-content">Content</span>
+    <p class="description">Displays text content with optional semantic styling. Supports simple Markdown formatting such as bold, italic, and links.</p>
+
+    <h2>Properties</h2>
+    <table class="props-table">
+      <thead>
+        <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>text</code></td>
+          <td>StringValue <span class="required">required</span></td>
+          <td>The text content to display. Accepts a <code>literalString</code> or a data model <code>path</code>.</td>
+        </tr>
+        <tr>
+          <td><code>usageHint</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Semantic styling hint for the text.
+            <div class="enum-list">
+              <code>h1</code><code>h2</code><code>h3</code><code>h4</code><code>h5</code><code>caption</code><code>body</code>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="concept">
+      <h3>StringValue Pattern</h3>
+      <p>A <code>StringValue</code> can be a literal value (<code>{ "literalString": "Hello" }</code>) or a reference into the data model (<code>{ "path": "user.name" }</code>). When using a path, the renderer resolves the value from the current data model at render time.</p>
+    </div>
+
+    <h2>Example: Literal String</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "my-heading",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Welcome to A2UI" },
+          "usageHint": "h1"
+        }
+      }
+    ]
+  }
+}</code></pre>
+
+    <h2>Example: Data Model Path</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "user-greeting",
+        "type": "Text",
+        "properties": {
+          "text": { "path": "user.greeting" },
+          "usageHint": "body"
+        }
+      }
+    ]
+  }
+}</code></pre>
+  </main>
+</div>
+</body>
+</html>

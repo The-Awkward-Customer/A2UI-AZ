@@ -27,6 +27,7 @@ export default async () => {
 
   const entry: Record<string, string> = {
     editor: resolve(__dirname, "index.html"),
+    docs: resolve(__dirname, "docs/index.html"),
   };
 
   return {

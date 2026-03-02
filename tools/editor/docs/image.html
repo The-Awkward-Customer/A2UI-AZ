@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image - A2UI Components</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html">Text</a>
+    <a href="/docs/image.html" class="active">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html">Row</a>
+    <a href="/docs/column.html">Column</a>
+    <a href="/docs/list.html">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>Image</h1>
+    <span class="badge badge-content">Content</span>
+    <p class="description">Renders an image from a URL with optional sizing hints and object-fit controls.</p>
+
+    <h2>Properties</h2>
+    <table class="props-table">
+      <thead>
+        <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>url</code></td>
+          <td>StringValue <span class="required">required</span></td>
+          <td>The image URL. Accepts a <code>literalString</code> or a data model <code>path</code>.</td>
+        </tr>
+        <tr>
+          <td><code>usageHint</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Sizing hint for the image.
+            <div class="enum-list">
+              <code>icon</code><code>avatar</code><code>smallFeature</code><code>mediumFeature</code><code>largeFeature</code><code>header</code>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><code>fit</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            How the image fits its container (maps to CSS object-fit).
+            <div class="enum-list">
+              <code>contain</code><code>cover</code><code>fill</code><code>none</code><code>scale-down</code>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Example</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "hero-image",
+        "type": "Image",
+        "properties": {
+          "url": { "literalString": "https://example.com/hero.jpg" },
+          "usageHint": "header",
+          "fit": "cover"
+        }
+      }
+    ]
+  }
+}</code></pre>
+  </main>
+</div>
+</body>
+</html>
