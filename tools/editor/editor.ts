@@ -93,6 +93,8 @@ export class A2UILayoutEditor extends SignalWatcher(LitElement) {
       }
 
       header {
+        display: flex;
+        align-items: center;
         border-bottom: 1px solid var(--border-color);
         padding: var(--bb-grid-size-2) var(--bb-grid-size-3);
       }
@@ -763,6 +765,7 @@ export class A2UILayoutEditor extends SignalWatcher(LitElement) {
       class="typography-w-400 typography-f-sf typography-sz-tm"
     >
       UI Generator
+      <a href="/docs/" style="margin-left: auto; color: var(--primary); font-size: 14px; text-decoration: none;">Docs</a>
     </header>`;
   }
 

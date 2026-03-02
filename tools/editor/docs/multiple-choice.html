@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultipleChoice - A2UI Components</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html">Text</a>
+    <a href="/docs/image.html">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html">Row</a>
+    <a href="/docs/column.html">Column</a>
+    <a href="/docs/list.html">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html" class="active">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>MultipleChoice</h1>
+    <span class="badge badge-input">Input</span>
+    <p class="description">Allows selecting one or more options from a defined set. Can render as checkboxes or chips, with optional filtering.</p>
+
+    <h2>Properties</h2>
+    <table class="props-table">
+      <thead>
+        <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>selections</code></td>
+          <td>literalArray or path <span class="required">required</span></td>
+          <td>The currently selected values. Can be a <code>literalArray</code> of strings or a data model <code>path</code>.</td>
+        </tr>
+        <tr>
+          <td><code>options</code></td>
+          <td>array of {label, value} <span class="required">required</span></td>
+          <td>The available options. Each option has a <code>label</code> (displayed text) and a <code>value</code> (submitted value).</td>
+        </tr>
+        <tr>
+          <td><code>maxAllowedSelections</code></td>
+          <td>integer <span class="optional">optional</span></td>
+          <td>Maximum number of options that can be selected. Omit for unlimited.</td>
+        </tr>
+        <tr>
+          <td><code>variant</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Visual style of the options.
+            <div class="enum-list">
+              <code>checkbox</code><code>chips</code>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><code>filterable</code></td>
+          <td>boolean <span class="optional">optional</span></td>
+          <td>When <code>true</code>, shows a search/filter input above the options.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Example</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "color-picker",
+        "type": "MultipleChoice",
+        "properties": {
+          "selections": { "literalArray": ["red"] },
+          "options": [
+            { "label": "Red", "value": "red" },
+            { "label": "Green", "value": "green" },
+            { "label": "Blue", "value": "blue" },
+            { "label": "Yellow", "value": "yellow" }
+          ],
+          "maxAllowedSelections": 2,
+          "variant": "chips",
+          "filterable": false
+        }
+      }
+    ]
+  }
+}</code></pre>
+  </main>
+</div>
+</body>
+</html>

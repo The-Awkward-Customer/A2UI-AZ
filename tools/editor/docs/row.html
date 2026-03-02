@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Row - A2UI Components</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html">Text</a>
+    <a href="/docs/image.html">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html" class="active">Row</a>
+    <a href="/docs/column.html">Column</a>
+    <a href="/docs/list.html">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>Row</h1>
+    <span class="badge badge-layout">Layout</span>
+    <p class="description">Arranges children horizontally (left-to-right). Uses a <code>ComponentArrayReference</code> to define which child components to render.</p>
+
+    <h2>Properties</h2>
+    <table class="props-table">
+      <thead>
+        <tr><th>Property</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>children</code></td>
+          <td>ComponentArrayReference <span class="required">required</span></td>
+          <td>The child components to arrange. Can be an <code>explicitList</code> of IDs or a <code>template</code> repeater.</td>
+        </tr>
+        <tr>
+          <td><code>distribution</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Controls horizontal spacing of children.
+            <div class="enum-list">
+              <code>start</code><code>center</code><code>end</code><code>spaceAround</code><code>spaceBetween</code><code>spaceEvenly</code>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><code>alignment</code></td>
+          <td>enum <span class="optional">optional</span></td>
+          <td>
+            Controls vertical alignment of children within the row.
+            <div class="enum-list">
+              <code>start</code><code>center</code><code>end</code><code>stretch</code>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="concept">
+      <h3>ComponentArrayReference Pattern</h3>
+      <p>A <code>ComponentArrayReference</code> defines how a container finds its children. There are two forms:</p>
+      <p><strong>explicitList</strong> &mdash; a static array of component IDs: <code>{ "explicitList": ["id-a", "id-b"] }</code></p>
+      <p><strong>template</strong> &mdash; a data-bound repeater that generates children from a data model array: <code>{ "template": { "dataPath": "items", "componentId": "item-template" } }</code>. The renderer creates one instance of the template component for each element in the array at <code>dataPath</code>.</p>
+    </div>
+
+    <h2>Example: Explicit List</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "header-row",
+        "type": "Row",
+        "properties": {
+          "children": {
+            "explicitList": ["logo-icon", "title-text"]
+          },
+          "distribution": "start",
+          "alignment": "center"
+        }
+      },
+      {
+        "id": "logo-icon",
+        "type": "Icon",
+        "properties": {
+          "name": { "literalString": "home" }
+        }
+      },
+      {
+        "id": "title-text",
+        "type": "Text",
+        "properties": {
+          "text": { "literalString": "Dashboard" },
+          "usageHint": "h2"
+        }
+      }
+    ]
+  }
+}</code></pre>
+
+    <h2>Example: Template Repeater</h2>
+    <pre><code>{
+  "type": "surfaceUpdate",
+  "surface": {
+    "components": [
+      {
+        "id": "tags-row",
+        "type": "Row",
+        "properties": {
+          "children": {
+            "template": {
+              "dataPath": "tags",
+              "componentId": "tag-chip"
+            }
+          },
+          "distribution": "start"
+        }
+      },
+      {
+        "id": "tag-chip",
+        "type": "Text",
+        "properties": {
+          "text": { "path": "label" }
+        }
+      }
+    ]
+  }
+}</code></pre>
+  </main>
+</div>
+</body>
+</html>

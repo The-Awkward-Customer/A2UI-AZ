@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A2UI Design System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <h2>A2UI Components</h2>
+    <a href="/" class="back-link">&larr; Back to Editor</a>
+    <h3>Content</h3>
+    <a href="/docs/text.html">Text</a>
+    <a href="/docs/image.html">Image</a>
+    <a href="/docs/icon.html">Icon</a>
+    <a href="/docs/video.html">Video</a>
+    <a href="/docs/audio-player.html">AudioPlayer</a>
+    <h3>Layout</h3>
+    <a href="/docs/row.html">Row</a>
+    <a href="/docs/column.html">Column</a>
+    <a href="/docs/list.html">List</a>
+    <a href="/docs/card.html">Card</a>
+    <h3>Input</h3>
+    <a href="/docs/button.html">Button</a>
+    <a href="/docs/checkbox.html">CheckBox</a>
+    <a href="/docs/text-field.html">TextField</a>
+    <a href="/docs/date-time-input.html">DateTimeInput</a>
+    <a href="/docs/multiple-choice.html">MultipleChoice</a>
+    <a href="/docs/slider.html">Slider</a>
+    <h3>Interactive</h3>
+    <a href="/docs/tabs.html">Tabs</a>
+    <a href="/docs/modal.html">Modal</a>
+    <a href="/docs/divider.html">Divider</a>
+  </nav>
+
+  <main class="content">
+    <h1>A2UI Design System</h1>
+    <p class="description">
+      A2UI is a protocol for AI-generated user interfaces. An LLM produces JSON messages describing a UI, and a renderer turns those messages into live, interactive components. The protocol is transport-agnostic and renderer-agnostic&mdash;the same JSON works whether the frontend is built with Lit, React, or native mobile.
+    </p>
+
+    <h2>Message Flow</h2>
+    <p class="description">
+      A session follows a simple three-step flow:
+    </p>
+    <ol style="color: var(--text); margin-bottom: 32px; padding-left: 24px; line-height: 2;">
+      <li><code>beginRendering</code> &mdash; signals the start of a new UI surface.</li>
+      <li><code>surfaceUpdate</code> &mdash; delivers a <code>components</code> array that defines every visible element and its properties.</li>
+      <li><code>dataModelUpdate</code> (optional) &mdash; pushes new values into the data model so data-bound components update automatically.</li>
+    </ol>
+
+    <h2>Core Concepts</h2>
+
+    <div class="concept">
+      <h3>Components are referenced by ID</h3>
+      <p>Every component has a unique string <code>id</code>. Container components (Row, Column, List, Card, Button, Modal, Tabs) reference their children by these IDs rather than embedding them inline. This keeps the component tree flat and allows components to be reused.</p>
+    </div>
+
+    <div class="concept">
+      <h3>StringValue / NumberValue / BooleanValue</h3>
+      <p>Many properties accept a <em>value wrapper</em> instead of a raw literal. A value can be a literal (<code>literalString</code>, <code>literalNumber</code>, <code>literalBoolean</code>) or a data model reference (<code>path</code>) that resolves at render time. This lets the same component definition work with both static content and dynamic, data-bound content.</p>
+    </div>
+
+    <div class="concept">
+      <h3>ComponentArrayReference</h3>
+      <p>Container components that hold multiple children use a <code>ComponentArrayReference</code>. It can be an <code>explicitList</code> (an array of component IDs) for a fixed set of children, or a <code>template</code> (a data-bound repeater) that generates children from a data model array.</p>
+    </div>
+
+    <h2>Content</h2>
+    <div class="component-grid">
+      <a href="/docs/text.html" class="component-card">
+        <h3>Text</h3>
+        <p>Displays text with optional semantic styling and simple Markdown.</p>
+      </a>
+      <a href="/docs/image.html" class="component-card">
+        <h3>Image</h3>
+        <p>Renders an image from a URL with sizing and fit options.</p>
+      </a>
+      <a href="/docs/icon.html" class="component-card">
+        <h3>Icon</h3>
+        <p>Displays a named icon from the built-in icon set.</p>
+      </a>
+      <a href="/docs/video.html" class="component-card">
+        <h3>Video</h3>
+        <p>Embeds a video player from a URL.</p>
+      </a>
+      <a href="/docs/audio-player.html" class="component-card">
+        <h3>AudioPlayer</h3>
+        <p>Embeds an audio player with optional description.</p>
+      </a>
+    </div>
+
+    <h2>Layout</h2>
+    <div class="component-grid">
+      <a href="/docs/row.html" class="component-card">
+        <h3>Row</h3>
+        <p>Arranges children horizontally with distribution and alignment controls.</p>
+      </a>
+      <a href="/docs/column.html" class="component-card">
+        <h3>Column</h3>
+        <p>Arranges children vertically with distribution and alignment controls.</p>
+      </a>
+      <a href="/docs/list.html" class="component-card">
+        <h3>List</h3>
+        <p>Renders a list of children in a vertical or horizontal direction.</p>
+      </a>
+      <a href="/docs/card.html" class="component-card">
+        <h3>Card</h3>
+        <p>Visual card wrapper around a single child component.</p>
+      </a>
+    </div>
+
+    <h2>Input</h2>
+    <div class="component-grid">
+      <a href="/docs/button.html" class="component-card">
+        <h3>Button</h3>
+        <p>Interactive button that triggers an action when clicked.</p>
+      </a>
+      <a href="/docs/checkbox.html" class="component-card">
+        <h3>CheckBox</h3>
+        <p>Toggle control with a label and boolean value.</p>
+      </a>
+      <a href="/docs/text-field.html" class="component-card">
+        <h3>TextField</h3>
+        <p>Single or multi-line text input with validation support.</p>
+      </a>
+      <a href="/docs/date-time-input.html" class="component-card">
+        <h3>DateTimeInput</h3>
+        <p>Date and/or time picker with ISO 8601 output.</p>
+      </a>
+      <a href="/docs/multiple-choice.html" class="component-card">
+        <h3>MultipleChoice</h3>
+        <p>Selection from a set of options as checkboxes or chips.</p>
+      </a>
+      <a href="/docs/slider.html" class="component-card">
+        <h3>Slider</h3>
+        <p>Numeric slider with configurable range.</p>
+      </a>
+    </div>
+
+    <h2>Interactive</h2>
+    <div class="component-grid">
+      <a href="/docs/tabs.html" class="component-card">
+        <h3>Tabs</h3>
+        <p>Tabbed interface where each tab reveals a child component.</p>
+      </a>
+      <a href="/docs/modal.html" class="component-card">
+        <h3>Modal</h3>
+        <p>Dialog overlay triggered by a child component.</p>
+      </a>
+      <a href="/docs/divider.html" class="component-card">
+        <h3>Divider</h3>
+        <p>Visual separator line, horizontal or vertical.</p>
+      </a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

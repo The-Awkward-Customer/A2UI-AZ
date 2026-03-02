@@ -16,30 +16,88 @@
 
 import { IncomingMessage, ServerResponse } from "http";
 import { Plugin, ViteDevServer } from "vite";
-import { GoogleGenAI } from "@google/genai";
 import { v0_8 } from "@a2ui/lit";
 import { createA2UIPrompt, createImageParsePrompt } from "./prompts";
 
 // TODO: Reenable.
 // import ServerToClientMessage from "../schemas/a2ui-message.js";
 
+const OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions";
+
 let catalog: v0_8.Types.ClientCapabilitiesDynamic | null = null;
-let ai: GoogleGenAI;
+
+interface OpenRouterResponse {
+  choices: Array<{
+    message: {
+      content: string;
+    };
+  }>;
+}
+
+type ContentPart =
+  | { type: "text"; text: string }
+  | { type: "image_url"; image_url: { url: string } };
+
+async function generateContent(
+  systemInstruction: string,
+  prompt: { role: string; parts: Array<{ text?: string; inlineData?: { mimeType: string; data: string } }> }
+): Promise<string> {
+  const model = process.env.OPENROUTER_MODEL ?? "google/gemini-2.5-flash";
+
+  const contentParts: ContentPart[] = prompt.parts.map((part) => {
+    if (part.inlineData) {
+      return {
+        type: "image_url" as const,
+        image_url: {
+          url: `data:${part.inlineData.mimeType};base64,${part.inlineData.data}`,
+        },
+      };
+    }
+    return { type: "text" as const, text: part.text ?? "" };
+  });
+
+  const response = await fetch(OPENROUTER_API_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      messages: [
+        { role: "system", content: systemInstruction },
+        { role: "user", content: contentParts },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    const errorBody = await response.text();
+    throw new Error(
+      `OpenRouter API error (${response.status}): ${errorBody}`
+    );
+  }
+
+  const data = (await response.json()) as OpenRouterResponse;
+  if (!data.choices?.length || !data.choices[0].message?.content) {
+    throw new Error(`Unexpected OpenRouter response: ${JSON.stringify(data)}`);
+  }
+  return data.choices[0].message.content;
+}
+
 export const plugin = (): Plugin => {
-  if (!("GEMINI_API_KEY" in process.env && process.env.GEMINI_KEY !== "")) {
-    throw new Error("No GEMINI_API_KEY environment variable; add one to .env");
+  if (!process.env.OPENROUTER_API_KEY) {
+    throw new Error(
+      "No OPENROUTER_API_KEY environment variable; add one to .env"
+    );
   }
 
   return {
-    name: "custom-gemini-handler",
+    name: "custom-openrouter-handler",
     configureServer(server: ViteDevServer) {
       server.middlewares.use(
         "/a2ui",
         async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
-          if (!ai) {
-            ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-          }
-
           if (req.method === "POST") {
             let contents = "";
 
@@ -115,18 +173,13 @@ export const plugin = (): Plugin => {
                         catalog,
                         contentPart
                       );
-                      const modelResponse = await ai.models.generateContent({
-                        model: "gemini-2.5-flash",
-                        contents: prompt,
-                        config: {
-                          systemInstruction: `
-                        You are working as part of an AI system, so no chit-chat and
+                      imageDescription = await generateContent(
+                        `You are working as part of an AI system, so no chit-chat and
                         no explaining what you're doing and why.DO NOT start with
                         "Okay", or "Alright" or any preambles. Just the output,
                         please.`,
-                        },
-                      });
-                      imageDescription = modelResponse.text ?? "";
+                        prompt
+                      );
                     }
 
                     const prompt = createA2UIPrompt(
@@ -135,16 +188,7 @@ export const plugin = (): Plugin => {
                       request.instructions
                     );
 
-                    const modelResponse = await ai.models.generateContent({
-                      model: "gemini-2.5-flash",
-                      contents: prompt,
-                      config: {
-                        // responseMimeType: "application/json",
-                        // responseJsonSchema: {
-                        //   type: "array",
-                        //   items: ServerToClientMessage,
-                        // },
-                        systemInstruction: `Please return a valid array
+                    const systemInstruction = `Please return a valid array
                         necessary to satisfy the user request. If no data is
                         provided create some. If there are any URLs you must
                         make them absolute and begin with a /.
@@ -158,15 +202,47 @@ export const plugin = (): Plugin => {
 
                         ULTRA IMPORTANT: *Just* return the A2UI Protocol
                         Message object, do not wrap it in markdown. Just the object
-                        please, nothing else!`,
-                      },
-                    });
+                        please, nothing else!`;
+
+                    const MAX_RETRIES = 2;
+                    let responseText = "";
+                    let lastError: unknown;
+
+                    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+                      try {
+                        responseText = await generateContent(
+                          systemInstruction,
+                          prompt
+                        );
+                        console.log(
+                          `[OpenRouter] Response (attempt ${attempt + 1}):`,
+                          responseText.substring(0, 500)
+                        );
+                        // Validate that the response is parseable JSON
+                        JSON.parse(responseText);
+                        lastError = undefined;
+                        break;
+                      } catch (e) {
+                        lastError = e;
+                        if (attempt < MAX_RETRIES) {
+                          console.warn(
+                            `[OpenRouter] Attempt ${attempt + 1} failed, retrying:`,
+                            e
+                          );
+                        }
+                      }
+                    }
+
+                    if (lastError) {
+                      throw lastError;
+                    }
+
                     res.statusCode = 200;
                     res.setHeader("Content-Type", "application/json");
                     res.end(
                       JSON.stringify({
                         role: "model",
-                        parts: [{ text: modelResponse.text }],
+                        parts: [{ text: responseText }],
                       })
                     );
                   } else {

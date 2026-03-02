@@ -27,11 +27,12 @@ export default async () => {
 
   const entry: Record<string, string> = {
     editor: resolve(__dirname, "index.html"),
+    docs: resolve(__dirname, "docs/index.html"),
   };
 
   return {
     plugins: [
-      Middleware.GeminiMiddleware.plugin(),
+      Middleware.OpenRouterMiddleware.plugin(),
       Middleware.ImageFallbackMiddleware.plugin(
         "public/sample/forest_path.jpg"
       ),
