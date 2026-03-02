@@ -105,6 +105,57 @@ export function createA2UIPrompt(
       user interface from scratch. If you choose to return multiple object you
       must wrap them in an array and ensure there is a beginRendering message.`,
 
+      `IMPORTANT: Button components use a reference pattern. The "child" property
+      must be the string ID of another component (typically Text) defined
+      separately in the components array. Never inline content in "child".
+      Every component referenced by ID must be defined in the components array.`,
+
+      `Here is a complete valid example response showing the correct patterns:
+${JSON.stringify([
+  {
+    beginRendering: {
+      surfaceId: "example",
+      root: "root",
+    },
+  },
+  {
+    surfaceUpdate: {
+      surfaceId: "example",
+      components: [
+        {
+          id: "root",
+          component: {
+            Column: {
+              children: { explicitList: ["title", "submit_btn"] },
+            },
+          },
+        },
+        {
+          id: "title",
+          component: {
+            Text: { text: { literalString: "Hello" } },
+          },
+        },
+        {
+          id: "submit_btn",
+          component: {
+            Button: {
+              child: "submit_btn_label",
+              action: { name: "submit" },
+            },
+          },
+        },
+        {
+          id: "submit_btn_label",
+          component: {
+            Text: { text: { literalString: "Submit" } },
+          },
+        },
+      ],
+    },
+  },
+], null, 2)}`,
+
       `If no data is provided create some. If there are any URLs you must
     make them absolute and begin with a /. Nothing should ever be loaded from
     a remote source`,

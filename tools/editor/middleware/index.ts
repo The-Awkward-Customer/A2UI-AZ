@@ -14,5 +14,5 @@
  limitations under the License.
  */
 
-export * as GeminiMiddleware from "./gemini.js";
+export * as OpenRouterMiddleware from "./gemini.js";
 export * as ImageFallbackMiddleware from "./image-fallback.js";

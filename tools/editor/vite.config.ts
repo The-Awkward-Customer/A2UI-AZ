@@ -31,7 +31,7 @@ export default async () => {
 
   return {
     plugins: [
-      Middleware.GeminiMiddleware.plugin(),
+      Middleware.OpenRouterMiddleware.plugin(),
       Middleware.ImageFallbackMiddleware.plugin(
         "public/sample/forest_path.jpg"
       ),
